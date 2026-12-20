@@ -101,10 +101,18 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "WELCOME TO ZAKOTE FOREX BOT! 🚀\n\n"
         "Use /analyze EUR/USD to analyse a currency pair.\n\n"
         "Educational analysis only."
+        async def analyze(update, context):
+    message = (
+        "📊 ZAKOTE MARKET EDUCATION\n\n"
+        "Market analysis is for learning purposes.\n\n"
+        "I can help explain:\n"
+        "• Market trends\n"
+        "• Moving averages\n"
+        "• Price movements\n"
+        "• Market volatility\n\n"
+        "No real-money trading instructions are provided."
     )
-
-
-async def analyze(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text(message)
 
     if not API_KEY:
         await update.message.reply_text("Market data API is not configured.")
