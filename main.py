@@ -124,6 +124,15 @@ async def analyze(update: Update, context: ContextTypes.DEFAULT_TYPE):
         )
 
 
+def calculate_example(entry, exit_price, units):
+    profit_loss = (exit_price - entry) * units
+
+    return (
+        f"Entry price: {entry}\n"
+        f"Exit price: {exit_price}\n"
+        f"Units: {units}\n"
+        f"Hypothetical profit/loss: {profit_loss:.2f}"
+    )
 def main():
 
     if not TOKEN:
